@@ -260,3 +260,29 @@ MIT License - Open source
 * Synthetic data used
 * API keys secured via environment variables
 * Guardrails applied to prevent harmful outputs
+
+---
+
+## Portfolio summary
+
+**GLOW** is listed on [charlenecordero.com/portfolio](https://charlenecordero.com/portfolio) under **AI & Automation**.
+
+An agentic assistant for career, learning, finance, and wellness, with safety checks and goal tracking.
+
+- **Portfolio status:** Prototype
+- **Live demo:** None published yet
+- **Portfolio tags:** React, TypeScript, Python, FastAPI
+
+## Usage
+
+1. Start the backend and frontend as described above.
+2. Chat with the assistant and track goals.
+
+## Roadmap
+
+- Move secrets fully to environment variables
+- Public demo deployment
+
+## Author
+
+Charlene Cordero — [charlenecordero.com](https://charlenecordero.com) · [Portfolio](https://charlenecordero.com/portfolio) · GitHub [@chainnes](https://github.com/chainnes)
