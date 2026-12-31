@@ -99,7 +99,8 @@ glow-app/
 ├── memory.py              # 💾 Cosmos DB
 ├── task_tracker.py        # 📊 Goal tracking
 ├── safety_evaluator.py    # 🛡️  Safety checks
-├── .env                   # Secrets (git ignored)
+├── .env.example           # Variable names only (safe to commit)
+├── .env                   # Local secrets (never commit)
 ├── requirements.txt
 ├── package.json
 └── README.md
@@ -118,19 +119,30 @@ pip install -r requirements.txt
 npm install
 ```
 
-### Configure `.env`
-```env
-AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com/
-AZURE_OPENAI_API_KEY=your-key
-AZURE_OPENAI_DEPLOYMENT=glow-gpt
-AZURE_SEARCH_ENDPOINT=https://your-search.search.windows.net
-AZURE_SEARCH_KEY=your-key
-AZURE_SEARCH_INDEX=your-index
-COSMOS_ENDPOINT=https://your-cosmos.documents.azure.com:443/
-COSMOS_KEY=your-key
-COSMOS_DB=glow-cosmos
-COSMOS_CONTAINER=user-memory
-```
+## Configuration / secrets
+
+GLOW reads Azure OpenAI, Azure AI Search, and Cosmos DB settings from environment variables. `config.py` has no real default values and raises an error if a required variable is missing.
+
+1. Copy the example file to a local `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+2. Fill in every value in `.env`. Comments in `.env.example` say where to find each Azure key, endpoint, and resource name.
+3. Never commit `.env` or any file that contains real keys. `.gitignore` excludes `.env` and `.env.*` (except `.env.example`).
+4. For deployment, do not upload a `.env` file. Set the same variable names in the host's secret settings (for example Azure App Service application settings or your CI secret store).
+
+Required variables:
+
+- `AZURE_OPENAI_ENDPOINT`
+- `AZURE_OPENAI_API_KEY`
+- `AZURE_OPENAI_DEPLOYMENT`
+- `AZURE_SEARCH_ENDPOINT`
+- `AZURE_SEARCH_KEY`
+- `AZURE_SEARCH_INDEX`
+- `COSMOS_ENDPOINT`
+- `COSMOS_KEY`
+- `COSMOS_DB`
+- `COSMOS_CONTAINER`
 
 ### Run
 ```bash
@@ -220,7 +232,8 @@ curl -X POST http://localhost:8000/chat \
 
 ## 🔐 Security
 
-- ✅ No hardcoded secrets
+- ✅ Secrets loaded from environment variables only
+- ✅ `.env` is gitignored; use `.env.example` as the committed template
 - ✅ PII detection & masking
 - ✅ Risk assessment
 - ✅ HTTPS encryption
@@ -258,7 +271,7 @@ MIT License - Open source
 
 * No PII stored
 * Synthetic data used
-* API keys secured via environment variables
+* API keys loaded from environment variables; never committed
 * Guardrails applied to prevent harmful outputs
 
 ---
@@ -280,7 +293,6 @@ An agentic assistant for career, learning, finance, and wellness, with safety ch
 
 ## Roadmap
 
-- Move secrets fully to environment variables
 - Public demo deployment
 
 ## Author
